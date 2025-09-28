@@ -1,10 +1,11 @@
 package com.glc.plutus;
 
+import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 
-@SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})  // 排除数据源自动配置
+@SpringBootApplication
+@MapperScan("com.glc.plutus.mapper")
 
 public class PlutusApplication {
 

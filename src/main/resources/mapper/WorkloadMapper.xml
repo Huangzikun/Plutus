@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.glc.plutus.mapper.WorkloadMapper">
+
+    <resultMap id="BaseResultMap" type="com.glc.plutus.entity.Workload">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="semester" property="semester" jdbcType="VARCHAR"/>
+        <result column="workload_name" property="workloadName" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="job_type" property="jobType" typeHandler="com.glc.plutus.handler.JobTypeHandler"/>
+        <result column="employment_status" property="employmentStatus" typeHandler="com.glc.plutus.handler.EmploymentStatusHandler"/>
+        <result column="professional_title" property="professionalTitle" typeHandler="com.glc.plutus.handler.ProfessionalTitleHandler"/>
+        <result column="status" property="status" jdbcType="TINYINT"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+        <result column="is_deleted" property="isDeleted" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, semester, workload_name, create_time, update_time, job_type, employment_status, professional_title, status, user_id, is_deleted
+    </sql>
+
+    <select id="findByPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM workload
+        WHERE is_deleted = 0
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countTotal" resultType="int">
+        SELECT COUNT(*) FROM workload WHERE is_deleted = 0
+    </select>
+
+</mapper>

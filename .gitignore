@@ -4,6 +4,41 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+# 环境配置文件（包含敏感信息）
+application-prod.yml
+application-*.yml
+!application.yml
+!application-dev.yml.template
+
+# 敏感信息文件
+*.env
+*.properties
+config/*.properties
+config/*.yml
+config/*.yaml
+
+# 日志文件
+logs/
+*.log
+
+# IDE 配置
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.springBeans
+.sts4-cache
+.apt_generated
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
 ### STS ###
 .apt_generated
 .classpath
